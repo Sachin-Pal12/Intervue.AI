@@ -9,4 +9,5 @@ frontend/certs/
 *.db
 *.db-*
 data/
+mongodb-data/
 

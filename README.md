@@ -1,129 +1,179 @@
-# 🎙️ Intervue.ai — Next-Gen AI Voice Mock Interview System
+# 🎙️ Intervue.AI — AI-Powered Voice & Video Interview System
 
-Intervue.ai is an intelligent, full-stack voice-to-voice mock interview platform powered by Google Gemini AI, Groq LLM fallback, and MongoDB. It simulates real-time conversational technical and behavioral interviews, analyzes speech pacing, tracks gaze attention, parses resumes with multimodal AI, and generates actionable PDF performance reports.
+<div align="center">
+
+![Node.js](https://img.shields.io/badge/Backend-Node.js%20%2F%20Express-green?style=for-the-badge&logo=node.js)
+![React](https://img.shields.io/badge/Frontend-React%20%2F%20Vite-blue?style=for-the-badge&logo=react)
+![MongoDB](https://img.shields.io/badge/Database-MongoDB-brightgreen?style=for-the-badge&logo=mongodb)
+![Gemini AI](https://img.shields.io/badge/AI-Google%20Gemini-orange?style=for-the-badge&logo=google)
+![TailwindCSS](https://img.shields.io/badge/Styling-TailwindCSS-blueviolet?style=for-the-badge&logo=tailwindcss)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
+
+**Intervue.AI** is an advanced, production-grade AI-powered mock interview and career preparation platform. It simulates real-world technical and behavioral interviews using generative AI voice interactions, real-time resume parsing, and granular performance scoring.
+
+</div>
 
 ---
 
-## ✨ Features
+## 🌟 Key Features
 
-- 🎯 **AI Voice-to-Voice Mock Interviews**: Real-time adaptive questioning based on candidate resumes, target job descriptions, interviewer personas (Friendly Mentor, Stony Tech Lead, HR Recruiter), and custom focus modes.
-- ⚡ **Conversational Intelligence & AI Scoring**: Automatic scoring (1–10) with structured breakdown (Structure, Depth, Delivery), filler word count, WPM calculation, ideal model answers, and follow-up probing.
-- 📄 **Multimodal Resume Parsing & ATS Audit**: Instant PDF/Word resume ingestion, automatic extraction of skills/experience/education, and deep ATS compatibility analysis with section grades and suggestions.
-- 📚 **AI Courses Hub & Learning Platform**: Structured Career Tracks (Frontend, Backend, System Design, DSA) with progress bars, interactive resource links, and a real-time Gemini AI Study Coach.
-- 👁️ **Proctoring Telemetry & Analytics**: Live camera gaze tracking (attention score & look-away counters) and interactive visual dashboards.
-- 📄 **PDF Report Generation**: Downloadable performance assessment reports with score breakdown, gaze attention, speech pace, and custom study roadmaps.
-- 🔐 **Authentication & OAuth**: Secure JWT authentication, password hashing, and 1-click Google & GitHub OAuth sign-in.
+- **🤖 AI Voice & Text Interviews**: Conduct live conversational mock interviews with Google Gemini AI, complete with speech synthesis and real-time STT (Speech-to-Text).
+- **📄 Smart Resume Parser**: Upload PDF resumes to automatically extract skills, experience, and education to tailor interview questions dynamically.
+- **📊 Comprehensive Analytics & Scoring**: Receive detailed feedback, breakdown scores (Communication, Technical Accuracy, Confidence), and actionable tips.
+- **🔐 Secure Authentication**: Full authentication suite supporting Email/Password (bcrypt + JWT), Google OAuth, and GitHub OAuth.
+- **📈 Interview History & Tracking**: Review past interview transcripts, audio recordings, and performance trends over time.
+- **⚙️ Customizable Settings**: Tailor interview difficulty, persona, focus areas (Frontend, Backend, System Design, HR), and speech settings.
 
 ---
 
-## 🛠️ Tech Stack
+## 🏗️ Project Architecture & Tech Stack
 
-### Frontend
-- **Framework**: React 18 (Vite)
-- **Styling**: Tailwind CSS (Dark Mode & Glassmorphism design system)
-- **Animations**: Framer Motion
+### **Frontend**
+- **Framework**: React 19 with Vite (Lightning-fast bundling & HMR)
+- **Styling**: TailwindCSS & Framer Motion (Smooth animations & responsive modern UI)
+- **Routing**: React Router DOM v7
 - **Icons**: Lucide React
 
-### Backend
+### **Backend**
 - **Runtime**: Node.js & Express.js
-- **Database**: MongoDB (Mongoose ORM)
-- **Primary AI Engine**: `@google/generative-ai` (Gemini 2.0 Flash)
-- **Fallback AI Engine**: Groq SDK
-- **File Processing**: Multer, `pdf-parse`, PDFKit
+- **Database**: MongoDB with Mongoose ODM
+- **AI Integration**: `@google/generative-ai` (Gemini API) & Groq API
+- **Security & Middleware**: Helmet, Express Rate Limit, CORS, JSON Web Tokens (JWT), Bcrypt.js
+- **File Processing**: Multer & PDF-Parse for resume uploads
 
 ---
 
-## 🚀 Getting Started
+## 📁 Folder Structure
 
-### Prerequisites
-
-- Node.js (v18 or higher)
-- MongoDB (Local instance or [MongoDB Atlas](https://www.mongodb.com/atlas) connection string)
-- [Google Gemini API Key](https://aistudio.google.com/)
+```text
+Intervue.AI/
+├── backend/
+│   ├── controllers/      # Route controllers (Auth, Interview, Resume, Settings)
+│   ├── middleware/       # Authentication & validation middlewares
+│   ├── models/           # Mongoose schemas (User, Interview, Resume)
+│   ├── routes/           # Express API route endpoints
+│   ├── uploads/          # Local storage for resume PDFs and recordings
+│   ├── utils/            # Helper utilities (AI prompts, parsers)
+│   ├── .env.example      # Environment variables template
+│   ├── server.js         # Entry point for Express server
+│   └── package.json      # Backend dependencies & scripts
+│
+├── frontend/
+│   ├── public/           # Static assets
+│   ├── src/
+│   │   ├── assets/       # Images and icons
+│   │   ├── components/   # Reusable UI components (Navbar, VoiceAssistant, etc.)
+│   │   ├── context/      # React context providers (Auth, Theme)
+│   │   ├── pages/        # Main views (Dashboard, InterviewRoom, Result, Settings)
+│   │   ├── services/     # API client service wrappers
+│   │   ├── utils/        # Frontend helper utilities
+│   │   ├── App.jsx       # Root React component
+│   │   └── main.jsx      # React entry point
+│   ├── index.html        # HTML template
+│   ├── vite.config.js    # Vite configuration
+│   └── package.json      # Frontend dependencies & scripts
+│
+├── .gitignore            # Global git ignore rules
+└── README.md             # Project documentation
+```
 
 ---
 
-### 1. Backend Setup
+## 🚀 Getting Started & Installation
 
+### **Prerequisites**
+Ensure you have the following installed on your machine:
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- [MongoDB](https://www.mongodb.com/) (Running locally or a MongoDB Atlas connection string)
+
+### **1. Clone the Repository**
+```bash
+git clone https://github.com/rishab0003/Intervue.AI.git
+cd Intervue.AI
+```
+
+### **2. Backend Setup**
+Navigate to the backend folder, install dependencies, and configure environment variables:
 ```bash
 cd backend
 npm install
 ```
 
-Copy `.env.example` to `.env` and fill in your keys:
-
-```bash
-cp .env.example .env
-```
-
-Set your variables in `.env`:
-
+Create a `.env` file in the `backend/` directory (you can copy `.env.example`):
 ```env
 PORT=5055
 NODE_ENV=development
-JWT_SECRET=your_secret_key_at_least_64_characters
 MONGODB_URI=mongodb://127.0.0.1:27017/ai_interview_db
-GEMINI_API_KEY=your_gemini_api_key
-GROQ_API_KEY=your_groq_api_key (optional fallback)
-FRONTEND_URL=http://localhost:5600
+JWT_SECRET=your_super_secret_jwt_key
+FRONTEND_URL=http://localhost:5173
+GEMINI_API_KEY=your_google_gemini_api_key
 ```
 
-Start the backend server:
-
+### **3. Frontend Setup**
+Navigate to the frontend folder and install dependencies:
 ```bash
-npm run dev   # Runs with nodemon
+cd ../frontend
+npm install
 ```
-
-The server will start at `http://localhost:5055`.
 
 ---
 
-### 2. Frontend Setup
+## 🏃‍♂️ How to Run the Application
 
+You need to run both the backend server and the frontend development server concurrently.
+
+### **Run Backend:**
 ```bash
-cd frontend
-npm install
+cd backend
 npm run dev
 ```
+*The backend server will start at `http://localhost:5055`.*
 
-The app will be available at `http://localhost:5600`.
-
----
-
-## 🐳 Docker Deployment
-
-To run the entire platform locally or on a VPS using Docker:
-
+### **Run Frontend:**
+Open a separate terminal window and run:
 ```bash
-# Copy and configure environment
-cp backend/.env.example backend/.env
-
-# Launch frontend + backend via Docker Compose
-docker compose up -d --build
+cd frontend
+npm run dev
 ```
-
-Access the frontend at `http://localhost:80` and backend at `http://localhost:5055`.
-
----
-
-## 🔐 Environment Variables
-
-| Variable | Description | Default |
-|---|---|---|
-| `PORT` | Backend HTTP Port | `5055` |
-| `NODE_ENV` | Environment mode (`development` / `production`) | `development` |
-| `MONGODB_URI` | MongoDB Connection String | `mongodb://127.0.0.1:27017/ai_interview_db` |
-| `JWT_SECRET` | Secret key for signing JWT tokens | **Required** |
-| `GEMINI_API_KEY` | Google Gemini API Key | **Required** |
-| `GROQ_API_KEY` | Groq API Key (AI fallback) | Optional |
-| `FRONTEND_URL` | Allowed origin for CORS (comma-separated for multiple) | `http://localhost:5600` |
-| `GOOGLE_CLIENT_ID` | Google OAuth Client ID | Optional |
-| `GOOGLE_CLIENT_SECRET` | Google OAuth Client Secret | Optional |
-| `GITHUB_CLIENT_ID` | GitHub OAuth Client ID | Optional |
-| `GITHUB_CLIENT_SECRET` | GitHub OAuth Client Secret | Optional |
+*The frontend development server will start at `http://localhost:5173` (or the URL specified by Vite).*
 
 ---
 
-## 📝 License
+## 🔑 AI Model & API Integration
 
-Distributed under the MIT License.
+Intervue.AI integrates with **Google Gemini AI** (`@google/generative-ai`) to generate tailored interview questions in real-time, evaluate user responses, and provide structured feedback reports. 
+
+1. Get your free API key from [Google AI Studio](https://aistudio.google.com/).
+2. Add the key to `backend/.env` as `GEMINI_API_KEY`.
+
+---
+
+## 📸 Screenshots
+
+*(Add screenshots of your Dashboard, Interview Room, and Performance Report here)*
+
+| Dashboard Overview | AI Interview Voice Room |
+| :---: | :---: |
+| *[Screenshot Placeholder]* | *[Screenshot Placeholder]* |
+
+| Resume Analysis & Feedback | Settings & Customization |
+| :---: | :---: |
+| *[Screenshot Placeholder]* | *[Screenshot Placeholder]* |
+
+---
+
+## 🔮 Future Improvements
+
+- [ ] WebRTC live video streaming support for real-time body language and eye-contact analysis.
+- [ ] Integration with advanced Speech-to-Text (Whisper API) for enhanced voice recognition accuracy.
+- [ ] Leaderboard & Peer Mock Interview matching system.
+- [ ] Multi-language interview support (Spanish, French, German, Mandarin).
+
+---
+
+## 🛡️ License
+
+This project is open-source and available under the [MIT License](LICENSE).
+
+---
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
